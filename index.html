@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cedillapps</title>
+<meta name="description" content="De petites applis Android faites avec soin : Calame, Cairn, Camelo et Coucou.">
+<meta name="theme-color" content="#11111B">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Cedi;src:url(police.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--fond:#11111B;--texte:#F5F3EC;--doux:#B4B8CE;--trait:#313244;--jaune:#F9C74F}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--texte);font:400 1.0625rem/1.6 Cedi,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=fr] [data-l=en],html[lang=en] [data-l=fr]{display:none!important}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--jaune);outline-offset:4px;border-radius:6px}
+.page{max-width:68rem;margin:auto;padding:0 clamp(1.25rem,5vw,3rem)}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.marque{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.langue{background:none;border:1px solid var(--trait);color:var(--texte);font:600 .95rem Cedi,system-ui,sans-serif;min-height:44px;padding:0 1rem;border-radius:99px;cursor:pointer}
+.langue:hover{border-color:var(--jaune)}
+.accueil{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(2rem,7vw,5.5rem) 0 clamp(3rem,8vw,6.5rem)}
+h1{font-weight:800;font-size:clamp(2.5rem,6.6vw,4.75rem);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.accueil p{color:var(--doux);font-size:1.2rem;max-width:32rem;margin-top:1.5rem}
+.signe{width:100%;height:auto;overflow:visible}
+.cedille{transform-origin:256px 352px;animation:balance 3.2s ease-in-out .4s 1 both}
+@keyframes balance{0%{transform:rotate(0)}15%{transform:rotate(16deg)}35%{transform:rotate(-12deg)}55%{transform:rotate(7deg)}75%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.signe:hover .cedille{animation:balance2 2.4s ease-in-out}
+@keyframes balance2{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(5deg)}}
+.applis{list-style:none;padding:0;border-bottom:1px solid var(--trait)}
+.appli{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;gap:0 clamp(1.25rem,4vw,2.5rem);align-items:center;padding:clamp(1.5rem,3vw,2.25rem) 0;border-top:1px solid var(--trait)}
+.applis img{width:6rem;height:6rem;border-radius:1.35rem;display:block;box-shadow:0 0 0 1px var(--trait)}
+h2{font-weight:800;font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.25;letter-spacing:-.03em}
+.c{position:relative;display:inline-block}
+.c svg{position:absolute;left:30%;top:74%;width:.34em;height:.4em;overflow:visible;opacity:0;transform:translateY(-.18em);transition:.22s ease-out}
+.appli:hover .c svg{opacity:1;transform:none}
+.applis p{color:var(--doux);max-width:36rem;margin-top:.35rem}
+.applis small{display:block;font-size:.9rem;color:var(--doux);margin-top:.35rem}
+.voir{font-weight:600;white-space:nowrap;color:var(--jaune)}
+.fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,5rem);padding:clamp(3rem,8vw,6rem) 0}
+.fin h2{font-size:1.6rem;margin-bottom:.6rem}
+.fin p{color:var(--doux);max-width:30rem}
+.fin a{color:var(--jaune);font-weight:600;text-underline-offset:.2em;overflow-wrap:anywhere}
+.mail{display:inline-block;margin-top:.8rem;font-size:1.2rem}
+footer{border-top:1px solid var(--trait);padding:1.5rem 0 2.5rem;color:var(--doux);font-size:.95rem}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
+details p{margin-top:.6rem;max-width:44rem}
+@media (max-width:46rem){
+ .accueil{grid-template-columns:1fr}.accueil .signe{grid-row:1;width:9.5rem}
+ .appli{grid-template-columns:4.5rem minmax(0,1fr);align-items:start}.applis img{width:4.5rem;height:4.5rem;border-radius:1rem}
+ .voir{grid-column:2;margin-top:.8rem;justify-self:start}
+ .fin{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ced" viewBox="218 336 110 116" overflow="visible"><path d="M256 340V378C294 374 314 392 306 416C297 442 262 444 236 430" fill="none" stroke="#F9C74F" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div class="page">
+<header>
+  <span class="marque">cedillapps</span>
+  <button class="langue" type="button"><span data-l="fr" lang="en">English</span><span data-l="en" lang="fr">Français</span></button>
+</header>
+<main>
+<section class="accueil">
+  <div>
+    <h1><span data-l="fr">De petites applis, avec un petit quelque chose en plus.</span><span data-l="en">Small apps with a little something extra.</span></h1>
+    <p data-l="fr">Pour Android, sans publicité et sans compte à créer. Chacune fait une chose, et la fait bien.</p>
+    <p data-l="en">For Android, with no ads and no account to create. Each one does one thing, and does it well.</p>
+  </div>
+  <svg class="signe" viewBox="100 60 280 400" aria-hidden="true">
+    <path class="cedille" d="M256 340V378C294 374 314 392 306 416C297 442 262 444 236 430" fill="none" stroke="#F9C74F" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M340 145A110 110 0 1 0 340 287" fill="none" stroke="#fff" stroke-width="66" stroke-linecap="round"/>
+  </svg>
+</section>
+<ul class="applis" id="applis">
+  <li><div class="appli">
+    <img src="icones/calame.svg" alt="" width="96" height="96">
+    <div><h2><span class="c">C<svg aria-hidden="true"><use href="#ced"/></svg></span>alame</h2>
+    <p data-l="fr">Lis, remplis, annote et signe tes PDF, et scanne tes papiers.</p><p data-l="en">Read, fill in, annotate and sign your PDFs, and scan your papers.</p>
+    <small data-l="fr">Android 10 ou plus récent. Remplir un formulaire demande Android 15.</small><small data-l="en">Android 10 or later. Filling in forms needs Android 15.</small></div>
+    <span class="voir"><span data-l="fr">Bientôt disponible</span><span data-l="en">Coming soon</span></span></div></li>
+  <li><div class="appli">
+    <img src="icones/cairn.svg" alt="" width="96" height="96">
+    <div><h2><span class="c">C<svg aria-hidden="true"><use href="#ced"/></svg></span>airn</h2>
+    <p data-l="fr">Un écran d’accueil en texte seul : l’heure, l’agenda, la météo et tes applis, sans rien qui clignote.</p><p data-l="en">A text-only home screen: time, calendar, weather and your apps, with nothing flashing at you.</p>
+    <small data-l="fr">Android 10 ou plus récent. </small><small data-l="en">Android 10 or later. </small></div>
+    <span class="voir"><span data-l="fr">Bientôt disponible</span><span data-l="en">Coming soon</span></span></div></li>
+  <li><div class="appli">
+    <img src="icones/camelo.svg" alt="" width="96" height="96">
+    <div><h2><span class="c">C<svg aria-hidden="true"><use href="#ced"/></svg></span>amelo</h2>
+    <p data-l="fr">Le plein le moins cher sur ta route, détour compris. Tu donnes ta destination, Camelo dit où t’arrêter.</p><p data-l="en">The cheapest fuel along your route, detour included. Give your destination, Camelo tells you where to stop.</p>
+    <small data-l="fr">Android 11 ou plus récent. Prix officiels, en France seulement.</small><small data-l="en">Android 11 or later. Official prices, France only.</small></div>
+    <span class="voir"><span data-l="fr">Bientôt disponible</span><span data-l="en">Coming soon</span></span></div></li>
+  <li><div class="appli">
+    <img src="icones/coucou.svg" alt="" width="96" height="96">
+    <div><h2><span class="c">C<svg aria-hidden="true"><use href="#ced"/></svg></span>oucou</h2>
+    <p data-l="fr">Un proche de confiance voit ton écran et t’aide à distance, seulement quand tu le veux.</p><p data-l="en">Someone you trust sees your screen and helps you from afar, only when you want it.</p>
+    <small data-l="fr">Android 9 ou plus récent. </small><small data-l="en">Android 9 or later. </small></div>
+    <span class="voir"><span data-l="fr">Bientôt disponible</span><span data-l="en">Coming soon</span></span></div></li>
+</ul>
+<section class="fin">
+  <div>
+    <h2><span data-l="fr">Pourquoi « cedillapps » ?</span><span data-l="en">Why “cedillapps”?</span></h2>
+    <p data-l="fr">Toutes les applis commencent par un C. La cédille est le petit signe qui, posé dessous, change tout.</p>
+    <p data-l="en">Every app starts with a C. The cedilla is the small mark underneath that changes everything.</p>
+  </div>
+  <div>
+    <h2><span data-l="fr">Une question, une idée ?</span><span data-l="en">A question, an idea?</span></h2>
+    <p data-l="fr">Écris-moi, je lis tous les messages.</p>
+    <p data-l="en">Write to me, I read every message.</p>
+    <a class="mail" href="mailto:contact@cedillapps.com">contact@cedillapps.com</a>
+  </div>
+</section>
+</main>
+<footer>
+  <details>
+    <summary><span data-l="fr">Mentions légales</span><span data-l="en">Legal notice</span></summary>
+    <p><span data-l="fr">Éditeur et responsable de la publication : </span><span data-l="en">Publisher: </span>Stéphane POGGI, <span data-l="fr">entrepreneur individuel</span><span data-l="en">sole trader</span>, SIRET 512 419 086 00032, 42 avenue de Verdun, 92390 Villeneuve-la-Garenne, France. <span data-l="fr">Téléphone&nbsp;:</span><span data-l="en">Phone:</span> <a href="tel:+33669516089" style="white-space:nowrap">+33 6 69 51 60 89</a>. <span data-l="fr">E-mail&nbsp;:</span><span data-l="en">Email:</span> <a href="mailto:contact@cedillapps.com">contact@cedillapps.com</a></p>
+    <p><span data-l="fr">Hébergeur : </span><span data-l="en">Hosting: </span>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, <span data-l="fr">États-Unis</span><span data-l="en">USA</span>.</p>
+    <p><span data-l="fr">Cette page n’utilise ni cookie ni mesure d’audience.</span><span data-l="en">This page uses no cookies and no analytics.</span></p>
+  </details>
+</footer>
+</div>
+<script>
+const h=document.documentElement,voulue=new URLSearchParams(location.search).get("l");
+const langue=l=>{h.lang=l;document.title=l==="fr"?"cedillapps, de petites applis Android":"cedillapps, small Android apps"};
+langue(voulue==="fr"||voulue==="en"?voulue:(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en");
+document.querySelector(".langue").onclick=()=>langue(h.lang==="fr"?"en":"fr");
+</script>
+</body>
+</html>
